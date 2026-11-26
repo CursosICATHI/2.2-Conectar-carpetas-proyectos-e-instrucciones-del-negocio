@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conectar carpetas, proyectos e instrucciones del negocio</title>
+<style>
+
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap');
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Montserrat', sans-serif; background: #f0f2f5; color: #333; }
+    .slide { width: 100%; max-width: 1024px; margin: 20px auto; background: #fff; border-radius: 20px; box-shadow: 0 8px 30px rgba(0,0,0,0.12); overflow: hidden; min-height: 500px; display: flex; flex-direction: column; }
+    .slide-header { background: #3d5a96; padding: 18px 30px; display: flex; align-items: center; justify-content: space-between; }
+    .slide-header h2 { color: #fff; font-size: 20px; font-weight: 700; }
+    .slide-header .num { color: rgba(255,255,255,0.6); font-size: 14px; }
+    .slide-body { padding: 30px; flex: 1; }
+    .slide-footer { background: #2e4575; padding: 10px 30px; display: flex; justify-content: space-between; color: rgba(255,255,255,0.7); font-size: 12px; }
+    .portada { min-height: 90vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative; overflow: hidden; }
+    .portada-bg { position: absolute; inset: 0; background: linear-gradient(135deg, #3d5a96 0%, #e8755c 50%, #d05a7e 100%); z-index: 0; }
+    .portada .franja1 { position: absolute; bottom: 0; left: 0; right: 0; height: 12px; background: #e8755c; z-index: 1; }
+    .portada .franja2 { position: absolute; top: 0; right: 0; width: 25%; height: 8%; background: #d05a7e; z-index: 1; }
+    .portada .franja3 { position: absolute; bottom: 0; left: 0; width: 10%; height: 18%; background: #d05a7e; z-index: 1; }
+    .portada .franja4 { position: absolute; bottom: 0; right: 0; width: 15%; height: 12%; background: #e8755c; z-index: 1; }
+    .portada-content { position: relative; z-index: 2; padding: 40px; }
+    .portada .campus { color: rgba(255,255,255,0.7); font-size: 13px; letter-spacing: 4px; font-weight: 700; margin-bottom: 40px; }
+    .portada h1 { color: #fff; font-size: 48px; font-weight: 900; line-height: 1.2; margin-bottom: 8px; text-shadow: 3px 3px 12px rgba(0,0,0,0.2); }
+    .portada h1 span { display: block; font-size: 32px; font-weight: 600; }
+    .portada .tema-label { color: rgba(255,255,255,0.85); font-size: 18px; margin-top: 50px; }
+    .portada .tema { color: #fff; font-size: 28px; font-weight: 700; margin-top: 8px; }
+    .portada .instituto { color: rgba(255,255,255,0.75); font-size: 15px; margin-top: 50px; }
+    .portada .fecha { color: rgba(255,255,255,0.55); font-size: 13px; margin-top: 10px; }
+    h3 { color: #3d5a96; font-size: 22px; margin-bottom: 20px; }
+    h4 { color: #3d5a96; font-size: 18px; margin-bottom: 12px; }
+    .block { background: #fdf4f0; border-left: 5px solid #e8755c; padding: 18px 20px; border-radius: 0 10px 10px 0; margin: 15px 0; }
+    .block-title { font-weight: 700; color: #e8755c; margin-bottom: 6px; }
+    .block-blue { background: #eff2f8; border-left: 5px solid #3d5a96; }
+    .block-blue .block-title { color: #3d5a96; }
+    .block-pink { background: #fdf0f4; border-left: 5px solid #d05a7e; }
+    .block-pink .block-title { color: #d05a7e; }
+    .block-vino { background: #fdf0f2; border-left: 5px solid #691b31; }
+    .block-vino .block-title { color: #691b31; }
+    ul, ol { padding-left: 22px; line-height: 2; }
+    li { margin-bottom: 4px; }
+    .columns { display: flex; gap: 30px; }
+    .columns > div { flex: 1; }
+    table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+    th, td { border: 1px solid #ddd; padding: 10px 14px; text-align: left; }
+    th { background: #3d5a96; color: #fff; }
+    tr:nth-child(even) { background: #f8f9fc; }
+    .tag { display: inline-block; background: #3d5a96; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-right: 6px; }
+    .center { text-align: center; }
+    .final { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 400px; text-align: center; }
+    .final h2 { color: #3d5a96; font-size: 32px; margin-bottom: 20px; }
+    .final p { color: #666; font-size: 18px; }
+    .nav-bar { max-width: 1024px; margin: 10px auto; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .nav-bar button { background: #3d5a96; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 13px; transition: all 0.2s; }
+    .nav-bar button:hover { background: #e8755c; transform: translateY(-2px); }
+    .nav-bar button.activo { background: #d05a7e; }
+    .nav-controls { max-width: 1024px; margin: 10px auto; display: flex; gap: 10px; justify-content: center; }
+    .nav-controls button { background: #3d5a96; color: #fff; border: none; padding: 10px 28px; border-radius: 25px; cursor: pointer; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px; transition: all 0.2s; }
+    .nav-controls button:hover { background: #e8755c; transform: scale(1.05); }
+    .counter { max-width: 1024px; margin: 5px auto; text-align: center; font-size: 13px; color: #888; }
+    @media (max-width: 768px) {
+        .portada h1 { font-size: 32px; }
+        .portada h1 span { font-size: 24px; }
+        .portada .tema { font-size: 20px; }
+        .columns { flex-direction: column; }
+        .slide-body { padding: 20px; }
+        .slide-header h2 { font-size: 16px; }
+    }
+
+</style>
+</head>
+<body>
+
+<div class="nav-controls">
+    <button onclick="ant()">&#9664; Anterior</button>
+    <button onclick="sig()">Siguiente &#9654;</button>
+</div>
+<div class="counter" id="counter"></div>
+
+<div id="slides-container"></div>
+
+<script>
+const PORTADA = {
+    "etiqueta": "Tema 2.2 — Unidad 2",
+    "tema": "Conectar carpetas,<br>proyectos e instrucciones<br>del negocio",
+    "instituto": "Instituto de Capacitación para el Trabajo del Estado de Hidalgo"
+};
+const slides = [
+    {
+        "tipo": "portada"
+    },
+    {
+        "titulo": "Índice",
+        "num": "2 / 32",
+        "body": "<div class=\"columns\"><div><strong style=\"color:#3d5a96;\">1. Ordenar</strong><br>- Por qué el contexto<br>- Carpeta del negocio<br>- Subcarpetas<br>- Nombres de archivos<br><br><strong style=\"color:#3d5a96;\">2. Conectar</strong><br>- Permisos<br>- Verificar acceso<br>- Instrucciones globales</div><div><strong style=\"color:#3d5a96;\">3. Configurar</strong><br>- Proyectos<br>- Instrucciones de carpeta<br>- Memoria<br><br><strong style=\"color:#3d5a96;\">4. Escribir</strong><br>- Los seis datos<br>- Ejemplo<br><br><strong style=\"color:#3d5a96;\">5. Cerrar</strong><br>- Ejercicio y checklist<br>- Resumen y autoevaluación</div></div>"
+    },
+    {
+        "titulo": "Objetivo de aprendizaje",
+        "num": "3 / 32",
+        "body": "<p style=\"font-size:17px;line-height:1.7;margin-bottom:12px;\">Al terminar podrás <strong>conectar la carpeta de tu negocio, configurar permisos y dar instrucciones</strong> para que el agente trabaje con el contexto correcto.</p><div class=\"block\"><div class=\"block-title\">Lo que sabrás hacer</div><ul style=\"font-size:16px;line-height:2.1;\"><li>Diseñar una carpeta ordenada por tipo de información.</li><li>Conectar la carpeta y verificar el acceso.</li><li>Escribir instrucciones globales útiles.</li><li>Crear un proyecto y entender la memoria del agente.</li></ul></div>"
+    },
+    {
+        "titulo": "Por qué el contexto importa",
+        "num": "4 / 32",
+        "body": "<p style=\"font-size:17px;line-height:1.7;margin-bottom:12px;\">El agente no conoce tu negocio. Solo sabe lo que le das.</p><div class=\"columns\"><div><div class=\"block block-pink\"><div class=\"block-title\">Sin contexto</div><ul style=\"font-size:16px;line-height:2.1;\"><li>Resultado genérico.</li><li>Supuestos equivocados.</li><li>Retrabajo.</li></ul></div></div><div><div class=\"block block-blue\"><div class=\"block-title\">Con contexto</div><ul style=\"font-size:16px;line-height:2.1;\"><li>Tono y formato correctos.</li><li>Datos reales.</li><li>Menos correcciones.</li></ul></div></div></div><div class=\"block block-vino\"><div class=\"block-title\">Idea clave</div>El contexto se construye en tres capas: instrucciones globales, proyectos y carpetas.</div>"
+    },
+    {
+        "titulo": "La carpeta del negocio",
+        "num": "5 / 32",
+        "body": "<p style=\"font-size:17px;line-height:1.7;margin-bottom:12px;\">Crea una carpeta principal con el nombre del negocio y, dentro, subcarpetas por tipo de información.</p><ul style=\"font-size:17px;line-height:2.1;\"><li>Una sola carpeta por proyecto.</li><li>No mezclar la página con la app de cotizaciones.</li><li>Guardar una copia de respaldo.</li><li>Mantener los archivos de datos separados del sitio.</li><li>Incluir una nota LEEME con el propósito.</li></ul>"
+    },
+    {
+        "titulo": "Subcarpetas sugeridas",
+        "num": "6 / 32",
+        "body": "<table><tr><th>Carpeta</th><th>Qué guardar</th></tr><tr><td>01_Ventas</td><td>Cortes, notas de pedidos y listas de precios</td></tr><tr><td>02_Gastos</td><td>Comprobantes y facturas de proveedores</td></tr><tr><td>03_Clientes</td><td>Cotizaciones y seguimiento sin datos sensibles</td></tr><tr><td>04_Plantillas</td><td>Formatos de cotización y reporte</td></tr><tr><td>05_Marca</td><td>Logotipo, colores y fotografías</td></tr><tr><td>06_Reportes</td><td>Entregables ordenados por mes</td></tr></table>"
+    },
+    {
+        "titulo": "Nombres de archivos",
+        "num": "7 / 32",
+        "body": "<ul style=\"font-size:17px;line-height:2.1;\"><li>Usa fechas al inicio: 2026-03-15_ventas_marzo.xlsx.</li><li>Evita «final», «v2», «copia».</li><li>Un nombre claro describe el contenido.</li><li>Sin espacios raros ni caracteres especiales.</li><li>Mantén la misma convención en todo el negocio.</li></ul><div class=\"block block-blue\"><div class=\"block-title\">Beneficio</div>Tú y el agente encuentran los archivos más rápido y evitan confusiones.</div>"
+    },
+    {
+        "titulo": "Conectar la carpeta",
+        "num": "8 / 32",
+        "body": "<ol style=\"font-size:16px;line-height:2.1;\"><li>Abre la aplicación de escritorio e inicia sesión.</li><li>Inicia una tarea en Cowork.</li><li>Menciona la carpeta en la instrucción.</li><li>Autoriza el acceso cuando lo pida.</li><li>Revisa la ruta completa antes de confirmar.</li></ol><div class=\"block block-pink\"><div class=\"block-title\">Ojo</div>No conectes el escritorio completo ni la carpeta de descargas: conecta solo la carpeta del negocio.</div>"
+    },
+    {
+        "titulo": "Permisos",
+        "num": "9 / 32",
+        "body": "<p style=\"font-size:17px;line-height:1.7;margin-bottom:12px;\">Al conectar, decides si el agente solo lee o también escribe.</p><table><tr><th>Permiso</th><th>Qué permite</th><th>Cuándo usarlo</th></tr><tr><td>Lectura</td><td>Ver y analizar archivos</td><td>Primera tarea, revisión</td></tr><tr><td>Escritura</td><td>Crear y modificar archivos</td><td>Generar entregables</td></tr><tr><td>Carpeta temporal</td><td>Trabajar con datos delicados</td><td>Anonimizar y borrar al final</td></tr></table><div class=\"block block-vino\"><div class=\"block-title\">Regla</div>El permiso mínimo necesario. Nada más.</div>"
+    },
+    {
+        "titulo": "Verificar el acceso",
+        "num": "10 / 32",
+        "body": "<p style=\"font-size:17px;line-height:1.7;margin-bottom:12px;\">Antes de encargar algo importante, comprueba que el agente ve lo correcto.</p><div class=\"block block-blue\"><div class=\"block-title\">Prueba</div>Pide: «Lista los archivos de esta carpeta y dime cuál es el más reciente».</div><ul style=\"font-size:16px;line-height:2.1;\"><li>Debe mencionar tus archivos reales.</li><li>Si inventa nombres, la carpeta está mal.</li><li>Si dice que no ve nada, revisa la app y el permiso.</li><li>Compara la lista con lo que ves tú.</li></ul>"
+    },
+    {
+        "titulo": "Instrucciones globales",
+        "num": "11 / 32",
+        "body": "<p style=\"font-size:17px;line-height:1.7;margin-bottom:12px;\">Son indicaciones permanentes que se aplican a todas las tareas. Se configuran en Ajustes, sección Cowork.</p><ul style=\"font-size:17px;line-height:2.1;\"><li>Idioma y tono.</li><li>Formato de los documentos.</li><li>Datos que no se tocan.</li><li>Qué hacer si falta información.</li><li>Reglas de privacidad.</li></ul><div class=\"block block-blue\"><div class=\"block-title\">Por qué</div>Evitan repetir el contexto en cada encargo.</div>"
+    },
+    {
+        "titulo": "Ejemplo de instrucciones",
+        "num": "12 / 32",
+        "body": "<div class=\"block block-vino\"><div class=\"block-title\">Instrucciones globales</div>«Soy dueña de una papelería en Pachuca. Atiendo escuelas y mostrador. Escribe en español de México, tono amable y directo, sin tecnicismos. Usa Calibri 11 y el logotipo de 05_Marca. Si falta un dato, pregúntame; no lo inventes. No incluyas nombres ni teléfonos de clientes».</div><p style=\"font-size:15px;line-height:1.7;margin-bottom:12px;\">Seis líneas cubren giro, público, tono, formato, verificación y privacidad.</p>"
+    },
+    {
+        "titulo": "Proyectos",
+        "num": "13 / 32",
+        "body": "<p style=\"font-size:17px;line-height:1.7;margin-bottom:12px;\">Un proyecto es un <strong>espacio persistente</strong> con sus propios archivos, enlaces, instrucciones y memoria.</p><ul style=\"font-size:17px;line-height:2.1;\"><li>Útil para trabajos recurrentes: cierre mensual, catálogo, campaña.</li><li>Mantiene el contexto entre tareas.</li><li>Evita mezclar proyectos distintos.</li><li>Se administra desde la barra lateral.</li></ul><div class=\"block block-blue\"><div class=\"block-title\">Cuándo crear uno</div>Cuando la tarea se repite y comparte archivos e instrucciones.</div>"
+    },
+    {
+        "titulo": "Instrucciones de carpeta",
+        "num": "14 / 32",
+        "body": "<p style=\"font-size:17px;line-height:1.7;margin-bottom:12px;\">Añaden contexto específico cuando seleccionas una carpeta local.</p><ul style=\"font-size:17px;line-height:2.1;\"><li>Describen qué contiene la carpeta.</li><li>Indican qué archivo es el principal.</li><li>Señalan reglas propias de esa área.</li><li>El agente puede actualizarlas durante la sesión.</li></ul><div class=\"block block-pink\"><div class=\"block-title\">Consejo</div>Revísalas una vez al mes para que no queden reglas viejas.</div>"
+    },
+    {
+        "titulo": "Memoria",
+        "num": "15 / 32",
+        "body": "<p style=\"font-size:17px;line-height:1.7;margin-bottom:12px;\">En las sesiones en la nube, Claude parte de lo que ya recuerda de tus chats y lo aprendido vuelve al chat.</p><ul style=\"font-size:17px;line-height:2.1;\"><li>Puedes desactivar la memoria en el menú + antes del primer mensaje.</li><li>La decisión se toma al iniciar y no cambia después.</li><li>Útil para continuidad; revisa qué compartes.</li><li>No sustituye un buen archivo de instrucciones.</li></ul>"
+    },
+    {
+        "titulo": "Los seis datos",
+        "num": "16 / 32",
+        "body": "<table style=\"font-size:14px;\"><tr><th>Dato</th><th>Pregunta</th><th>Ejemplo</th></tr><tr><td>Qué</td><td>¿Cuál es el entregable?</td><td>Reporte en Excel</td></tr><tr><td>Con qué</td><td>¿Qué archivos usar?</td><td>01_Ventas de marzo</td></tr><tr><td>Para quién</td><td>¿Quién lo lee?</td><td>Mi socio</td></tr><tr><td>Cómo</td><td>¿Formato y tono?</td><td>Una hoja, tabla y conclusiones</td></tr><tr><td>Qué no</td><td>¿Qué evitar?</td><td>No inventar cifras</td></tr><tr><td>Si falta</td><td>¿Qué hacer?</td><td>Preguntar antes de seguir</td></tr></table>"
+    },
+    {
+        "titulo": "Ejemplo de encargo",
+        "num": "17 / 32",
+        "body": "<div class=\"block block-vino\"><div class=\"block-title\">Instrucción completa</div>«Con el archivo de ventas de marzo de 01_Ventas, haz un reporte en Excel para mi socio. Incluye ventas por producto, comparación con febrero, utilidad y tres conclusiones sencillas. Usa la plantilla de 04_Plantillas. No inventes datos: si falta un costo, márcalo pendiente y avísame».</div><p style=\"font-size:15px;line-height:1.7;margin-bottom:12px;\">Compara: «hazme un reporte de ventas» no dice nada de archivos, formato ni reglas.</p>"
+    },
+    {
+        "titulo": "Qué no conectar",
+        "num": "18 / 32",
+        "body": "<div class=\"block block-vino\"><div class=\"block-title\">Lista negra</div><ul style=\"font-size:16px;line-height:2.1;\"><li>Contraseñas, claves y códigos de acceso.</li><li>Tarjetas, cuentas bancarias e identificaciones.</li><li>Expedientes médicos y datos de menores.</li><li>Listas de clientes con contacto.</li><li>Copias de seguridad antiguas.</li></ul></div><p style=\"font-size:16px;line-height:1.7;margin-bottom:12px;\">Si la tarea necesita un dato sensible, usa una copia anonimizada en una carpeta temporal.</p>"
+    },
+    {
+        "titulo": "Errores al conectar",
+        "num": "19 / 32",
+        "body": "<table style=\"font-size:14px;\"><tr><th>Error</th><th>Consecuencia</th><th>Solución</th></tr><tr><td>Conectar el escritorio completo</td><td>Ve archivos personales</td><td>Conectar solo el negocio</td></tr><tr><td>Mezclar meses</td><td>Datos cruzados</td><td>Subcarpetas por mes</td></tr><tr><td>Permiso de escritura innecesario</td><td>Modifica originales</td><td>Trabajar en copia</td></tr><tr><td>Nombres duplicados</td><td>Archivo equivocado</td><td>Renombrar con fecha</td></tr><tr><td>No revisar la ruta</td><td>Conecta otra carpeta</td><td>Leer la ruta completa</td></tr></table>"
+    },
+    {
+        "titulo": "Revisar instrucciones",
+        "num": "20 / 32",
+        "body": "<ul style=\"font-size:17px;line-height:2.1;\"><li>Al inicio de cada mes.</li><li>Cuando cambien precios o formatos.</li><li>Cuando corrijas el mismo error dos veces.</li><li>Cuando cambie el logotipo o los datos fiscales.</li><li>Guarda la versión anterior por si acaso.</li></ul><div class=\"block block-blue\"><div class=\"block-title\">Truco</div>Anota la fecha de actualización en el nombre del archivo de instrucciones.</div>"
+    },
+    {
+        "titulo": "Ejemplo completo",
+        "num": "21 / 32",
+        "body": "<ol style=\"font-size:16px;line-height:2.1;\"><li>Crear la carpeta «Florería Azucena» con subcarpetas.</li><li>Guardar corte de ventas, tickets y plantilla.</li><li>Escribir instrucciones globales.</li><li>Conectar la carpeta solo con lectura.</li><li>Probar con una tarea mínima.</li><li>Encargar el reporte del mes.</li></ol><div class=\"block block-blue\"><div class=\"block-title\">Resultado</div>El agente trabaja con el contexto correcto desde el primer encargo.</div>"
+    },
+    {
+        "titulo": "Casos por giro",
+        "num": "22 / 32",
+        "body": "<table style=\"font-size:14px;\"><tr><th>Giro</th><th>Carpeta clave</th><th>Instrucción base</th></tr><tr><td>Papelería</td><td>Precios por escuela</td><td>No mostrar datos de alumnos</td></tr><tr><td>Ferretería</td><td>Costos por línea</td><td>Separar ferretería y plomería</td></tr><tr><td>Fonda</td><td>Recetas y compras</td><td>Calcular costo por porción</td></tr><tr><td>Estética</td><td>Servicios y agenda</td><td>No incluir datos de salud</td></tr><tr><td>Taller</td><td>Refacciones y mano de obra</td><td>Margen mínimo 20%</td></tr></table>"
+    },
+    {
+        "titulo": "Ejercicio",
+        "num": "23 / 32",
+        "body": "<p style=\"font-size:17px;line-height:1.7;margin-bottom:12px;\"><strong>Meta:</strong> dejar listo el contexto de tu negocio.</p><ol style=\"font-size:16px;line-height:2.1;\"><li>Crea la carpeta y las seis subcarpetas.</li><li>Coloca tres archivos reales sin datos sensibles.</li><li>Escribe tus instrucciones globales.</li><li>Conecta la carpeta y verifica el acceso.</li><li>Crea un proyecto llamado «Cierre mensual».</li></ol><div class=\"block block-blue\"><div class=\"block-title\">Entregable</div>Captura de la carpeta, del texto de instrucciones y de la prueba de acceso.</div>"
+    },
+    {
+        "titulo": "Checklist",
+        "num": "24 / 32",
+        "body": "<ul style=\"font-size:17px;line-height:2.1;\"><li>La carpeta tiene una estructura clara.</li><li>Los nombres de archivo son consistentes.</li><li>Solo conecté la carpeta del negocio.</li><li>El permiso es el mínimo necesario.</li><li>Las instrucciones están escritas y actualizadas.</li><li>El agente ve los archivos correctos.</li></ul>"
+    },
+    {
+        "titulo": "Resumen",
+        "num": "25 / 32",
+        "body": "<ul style=\"font-size:17px;line-height:2.1;\"><li>El contexto se construye con instrucciones, proyectos y carpetas.</li><li>Una carpeta ordenada produce mejores resultados.</li><li>Los permisos se dan al mínimo necesario.</li><li>Los seis datos evitan malentendidos.</li><li>Revisa y actualiza las instrucciones cada mes.</li></ul><div class=\"block center\" style=\"margin-top:15px;\"><div class=\"block-title\">Frase final</div><em>Sin contexto no hay buen agente.</em></div>"
+    },
+    {
+        "titulo": "Autoevaluación",
+        "num": "26 / 32",
+        "body": "<ol style=\"font-size:17px;line-height:2.1;\"><li>¿Cuáles son las tres capas de contexto?</li><li>¿Por qué no conectar el escritorio completo?</li><li>¿Qué diferencia hay entre leer y escribir?</li><li>¿Qué debe incluir una instrucción global?</li><li>¿Cuándo conviene crear un proyecto?</li></ol>"
+    },
+    {
+        "titulo": "Glosario",
+        "num": "27 / 32",
+        "body": "<table style=\"font-size:14px;\"><tr><th>Término</th><th>Significado</th></tr><tr><td>Contexto</td><td>Información que el agente conoce antes de trabajar.</td></tr><tr><td>Instrucción global</td><td>Regla permanente para todas las tareas.</td></tr><tr><td>Proyecto</td><td>Espacio con archivos, instrucciones y memoria.</td></tr><tr><td>Sandbox</td><td>Espacio delimitado de archivos.</td></tr><tr><td>Memoria</td><td>Información que el agente conserva entre sesiones.</td></tr></table>"
+    },
+    {
+        "titulo": "Recursos",
+        "num": "28 / 32",
+        "body": "<div class=\"block block-blue\"><div class=\"block-title\">Documentación oficial</div><ul style=\"font-size:16px;line-height:2.1;\"><li>Organizar tareas con proyectos en Cowork (Anthropic).</li><li>Instrucciones globales y de carpeta (Centro de ayuda).</li><li>Uso seguro de Cowork.</li><li>Conectores y permisos.</li></ul></div><p style=\"font-size:15px;line-height:1.7;margin-bottom:12px;\">Verifica siempre la versión de tu aplicación: los nombres de menús pueden cambiar.</p>"
+    },
+    {
+        "titulo": "Consejos",
+        "num": "29 / 32",
+        "body": "<ul style=\"font-size:17px;line-height:2.1;\"><li>Ordena antes de conectar.</li><li>Empieza con lectura y añade escritura después.</li><li>Escribe las reglas como se las dirías a un empleado nuevo.</li><li>Prueba con una tarea mínima antes de la grande.</li><li>Revisa las instrucciones cada mes.</li></ul><div class=\"block block-blue\"><div class=\"block-title\">Siguiente paso</div>En 2.3 aprenderás a encargar reportes, cotizaciones y documentos completos.</div>"
+    },
+    {
+        "titulo": "Preguntas frecuentes",
+        "num": "30 / 32",
+        "body": "<div class=\"block block-blue\"><div class=\"block-title\">¿Puedo conectar varias carpetas?</div>Sí, pero solo las que la tarea necesita. Menos ruido, mejores resultados.</div><div class=\"block block-pink\"><div class=\"block-title\">¿Qué pasa si muevo un archivo?</div>El agente lo verá en la nueva ubicación si sigue dentro de la carpeta conectada.</div><div class=\"block block-vino\"><div class=\"block-title\">¿Puedo revocar el acceso?</div>Sí, desde la configuración de la carpeta o cerrando la sesión.</div>"
+    },
+    {
+        "titulo": "Cierre del tema",
+        "num": "31 / 32",
+        "body": "<div class=\"block block-vino\"><div class=\"block-title\">Idea para llevarte</div>Un agente bien contextualizado parece más inteligente; en realidad, solo tiene mejor información.</div><p style=\"font-size:16px;line-height:1.7;margin-bottom:12px;\">En el siguiente tema verás cómo convertir ese contexto en entregables: reportes, cotizaciones y documentos.</p>"
+    },
+    {
+        "titulo": "Gracias por su atención",
+        "num": "32 / 32",
+        "body": "<div class=\"final\">\n            <h2>¿Dudas o comentarios?</h2>\n            <p>Participa en el foro del tema</p>\n            <p style=\"margin-top:30px;color:#3d5a96;font-weight:700;\">ICATHI 4.0 — Agentes de AI para la automatización del trabajo</p>\n        </div>"
+    }
+];
+
+let actual = 0;
+
+function renderSlide(i) {
+    const s = slides[i];
+    const c = document.getElementById('slides-container');
+    if (s.tipo === 'portada') {
+        c.innerHTML = '<div class="slide portada">' +
+            '<div class="portada-bg"></div>' +
+            '<div class="franja1"></div><div class="franja2"></div><div class="franja3"></div><div class="franja4"></div>' +
+            '<div class="portada-content">' +
+            '<div class="campus">CAMPUS VIRTUAL</div>' +
+            '<h1>Agentes de AI<span>para la automatización del trabajo</span></h1>' +
+            '<div class="tema-label">' + PORTADA.etiqueta + '</div>' +
+            '<div class="tema">' + PORTADA.tema + '</div>' +
+            '<div class="instituto">' + PORTADA.instituto + '</div>' +
+            '<div class="fecha">2026</div>' +
+            '</div></div>';
+    } else {
+        c.innerHTML = '<div class="slide">' +
+            '<div class="slide-header"><h2>' + s.titulo + '</h2><span class="num">' + s.num + '</span></div>' +
+            '<div class="slide-body">' + s.body + '</div>' +
+            '<div class="slide-footer"><span>ICATHI 4.0</span><span>' + s.num + '</span></div>' +
+            '</div>';
+    }
+    document.getElementById('counter').textContent = 'Diapositiva ' + (i + 1) + ' de ' + slides.length;
+    document.querySelectorAll('.nav-bar button').forEach((b, idx) => {
+        b.classList.toggle('activo', idx === i);
+    });
+}
+
+function sig() {
+    if (actual < slides.length - 1) { actual++; renderSlide(actual); }
+}
+function ant() {
+    if (actual > 0) { actual--; renderSlide(actual); }
+}
+
+// Nav bar
+document.addEventListener('DOMContentLoaded', () => {
+    const nav = document.createElement('div');
+    nav.className = 'nav-bar';
+    slides.forEach((_, i) => {
+        const b = document.createElement('button');
+        b.textContent = i + 1;
+        b.onclick = () => { actual = i; renderSlide(i); };
+        nav.appendChild(b);
+    });
+    document.body.insertBefore(nav, document.querySelector('.nav-controls'));
+    renderSlide(0);
+});
+</script>
+
+</body>
+</html>
